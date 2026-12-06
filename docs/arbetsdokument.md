@@ -36,7 +36,7 @@ Alla öppna frågor om webbsidan samlas här. Skriv svaret i högra kolumnen och
 | Hur många har deltagit i nätverket: runt 200 eller runt 250? | Texten från 1 oktober säger 200. Briefen säger 250. |  |
 | Ska de som redan är med i nätverket bjudas in att skapa konto? |  | Bockad i briefen. Enligt tidsplanen går inbjudan ut vid lanseringen, tillsammans med inbjudan till träffen i mars. Stämmer det? |
 | Är listorna med målgrupper, typer av organisation och stadsdelar de rätta? | Stadsdelarna i skissen är bara exempel. |  |
-| Vem äger sidan och ansvarar för personuppgifterna? | Behövs i GDPR-texten. |  |
+| Vem äger sidan och ansvarar för personuppgifterna? | Behövs i GDPR-texten och ska vara klart före lanseringen. Den som är personuppgiftsansvarig skriver avtal med leverantören av databasen. Är det Malmö universitet, Omtänk utveckling eller någon annan? Svaret kan påverka var datan lagras, eftersom universitetet kan ha egna krav. Förslag om lagring: inom EU, och inga riktiga personuppgifter i prototypen eller på GitHub. |  |
 | Vem eller vilka är administratörer? |  |  |
 | Vilken webbadress ska sidan ha? |  |  |
 | Vilka cirka 25 personer ska testa, och vilka datum gäller testet? | Tidsplanen säger cirka 25 personer, men stegtabellen under Teknik säger 5–7 organisationer. Veckorna står som v. 4–3 och v. 51–5, vilket ser ut att vara skrivfel. |  |

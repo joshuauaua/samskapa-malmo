@@ -270,10 +270,10 @@ Tidsplanen finns också som eget dokument att dela: [Tidsplan: Samskapa Malmös 
 Ett arbetsflöde om finansiering av utveckling av nätverket  - inkl samtal med Malmö stad om samarbete.\
 \
 Beslut om att utöka kärnteamet. | Bygga prototypen (2–4 arbetsdagar). Bestämma var datan lagras. |
-| v. 51-5 | Bjud in cirka 25 testare och ge dem datum för testet.\
+| v. 51-1 | Bjud in cirka 25 testare och ge dem datum för testet.\
 \
-Arbeta med texter till hemsida. Förankringsarbete med partners.&#32; |  |
-| v. 4–3&#32; | **Testperiod:** testarna skapar konto och lägger upp något. Kort enkät eller samtal efteråt. | Följa upp och rätta det som stoppar testarna. Testet kan börja först när prototypen är klar. |
+Arbeta med texter till hemsida. Förankringsarbete med partners - ev breddning a partners.&#32; |  |
+| v. 3-4&#32; | **Testperiod:** testarna skapar konto och lägger upp något. Kort enkät eller samtal efteråt. | Följa upp och rätta det som stoppar testarna. Testet kan börja först när prototypen är klar. |
 | v. 4&#32; | Dra slutsatser och bestäm vad som ändras före lanseringen. | Göra ändringarna. |
 | v. 6–10 | **Lansering:** utskick till nätverket med inbjudan att gå med och lägga upp - i samband med inbjudan till träff i mars.&#32; | Sidan öppnas. Administratören börjar godkänna poster. |
 | feb–mars | Påminna, bjuda in fler och fylla nätverkskartan. | Underhåll och små förbättringar. |

@@ -16,7 +16,7 @@ The project is at the brief-and-sketch stage. The build has not started yet.
 
 ## Live versions
 
-The files above are snapshots from 4 December 2026. The live versions are:
+The files above are snapshots from 6 December 2026. The live versions are:
 
 - Brief: https://claude.ai/artifact/3niKqq71MxZrXkZpUJffxK
 - Clickable sketch: https://claude.ai/artifact/KshTK2Gi3hSKqaBjBAepdv
