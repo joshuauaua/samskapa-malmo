@@ -2,7 +2,7 @@
 
 Website for the Samskapa Malmö network: a short landing page about the network, plus **Nätverkskartan**, where members list their own organisations, initiatives and events, which visitors can browse and filter.
 
-The project is at the brief-and-sketch stage. The build has not started yet.
+The project is at the prototype stage. There is a React prototype in `app/` with sample data. Nothing is stored for real yet.
 
 ## What is here
 
@@ -13,6 +13,7 @@ The project is at the brief-and-sketch stage. The build has not started yet.
 | `docs/startpunkt.md` | Status and decisions as of 3 December 2026 (Swedish, with an English note). |
 | `sketch/Main.dc.html` | Source of the clickable sketch (a Claude Design canvas, so it opens in that viewer rather than as a plain web page). |
 | `sketch/canvas.json` | Canvas settings for the sketch. |
+| `app/` | React prototype (Vite) built from the sketch. See `app/README.md` for how to run it. |
 
 ## Live versions
 
