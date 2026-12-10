@@ -25,8 +25,21 @@ Vercel CLI, from the repo root: always use `scripts/vercel` (e.g. `scripts/verce
 
 ## Git workflow
 
-- **Never commit or push to `main`.** A GitHub ruleset requires a pull request for `main`; only the repo owner can bypass it, and only they decide when to.
-- Start every change on a branch from an up-to-date `main`: `feat/…`, `fix/…`, `docs/…`, `chore/…`.
+- **Never commit or push to `main`, and never merge a PR.** A GitHub ruleset requires a pull request for `main`; only the repo owner can bypass it, and only they merge.
+
+**Default flow for every change request.** Asking for a change to this project is permission to do all of these steps without asking again:
+
+1. **Sync:** `git checkout main && git pull`. If there are uncommitted changes, stop and ask what to do with them first.
+2. **Branch:** `git checkout -b <type>/<short-topic>`, where type is `feat`, `fix`, `docs` or `chore`. If the user is continuing work that already has an open PR, keep working on that branch instead.
+3. **Change:** make the change and keep the docs in step (see the last point below).
+4. **Check:** `npm run build` in `app/` passes, and the affected pages work for visitor, member and admin in `npm run dev`.
+5. **Commit and push the branch:** small, clear commits; `git push -u origin <branch>`.
+6. **Open a PR** with `gh pr create` against `main` once the change is complete and checked. Give the user the PR link and the Vercel preview URL.
+
+Further changes on the same topic go on the same branch and update the same PR.
+
+Other rules:
+
 - One topic per PR. Describe what changed, why, and how it was checked. Link the PRD or TRD section it implements.
 - Two environments, each with its own URL: **Production** (built from `main`) and **Preview** (built from every other branch and PR). The preview build must pass and be checked on its URL before asking for merge. See TRD §9.
 - When a change alters product behaviour, update the PRD in the same PR. When it alters the stack, data model or deployment, update the TRD.
