@@ -1,6 +1,6 @@
 # Samskapa Malmö – React prototype
 
-A React version of the clickable sketch (`../sketch/Main.dc.html`). It does the same things as the sketch, but as a normal web app that can grow into the real site.
+A React version of the clickable sketch (https://claude.ai/artifact/KshTK2Gi3hSKqaBjBAepdv). It does the same things as the sketch, but as a normal web app that can grow into the real site.
 
 Nothing is saved yet. All data is sample data in `src/data/sampleData.js`, and changes disappear when the page is reloaded. The UI text is in Swedish.
 
@@ -43,10 +43,9 @@ Requires Node 20 or later.
 
 ## Next steps (not done)
 
-- Database and login (the brief suggests Supabase, with passwordless e-mail login). Replace `sampleData.js` and the state in `App.jsx` with real data.
+- Database and login: Supabase, with e-mail login links (see `../docs/TRD.md`). Replace `sampleData.js` and the state in `App.jsx` with real data.
 - Real form fields: the post form only keeps type and name today; the other fields show what the real form should ask for.
 - Routing with real URLs (for example React Router) instead of the `view` state.
-- Hosting (Vercel or Netlify).
 
 The brief is the main description of what to build: https://claude.ai/artifact/3niKqq71MxZrXkZpUJffxK
 
