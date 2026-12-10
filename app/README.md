@@ -46,6 +46,5 @@ Requires Node 20 or later.
 - Database and login (the brief suggests Supabase, with passwordless e-mail login). Replace `sampleData.js` and the state in `App.jsx` with real data.
 - Real form fields: the post form only keeps type and name today; the other fields show what the real form should ask for.
 - Routing with real URLs (for example React Router) instead of the `view` state.
-- Hosting (Vercel or Netlify).
 
-The brief is the main description of what to build: https://claude.ai/artifact/3niKqq71MxZrXkZpUJffxK
+What to build is in `../docs/PRD.md`, how to build it in `../docs/TRD.md`.
