@@ -190,6 +190,7 @@ Two environments, both built by Vercel from GitHub and both with their own URL:
 | Production | Every push or merge to `main` | https://samskapa-malmo.vercel.app/ (later the custom domain) |
 | Preview | Every push to any other branch, including every pull request | A unique URL per deployment, plus a stable branch URL that always shows the latest commit on that branch. Vercel posts the link on the PR. |
 
+- Preview URLs are **public**: Vercel Authentication is turned off, so anyone with the link can open a preview without a Vercel account. Treat every preview as published, and never put real personal data in it.
 - Both environments must build. A PR is not ready to merge if its preview build fails.
 - Check the change on the preview URL before merging. Merging is what updates production.
 - Environment variables are set per environment in Vercel. Preview must never use production secrets or production data: when Supabase is added, previews point at a separate Supabase project (or a branch) with test data only.
