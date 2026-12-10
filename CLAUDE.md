@@ -21,6 +21,8 @@ npm run build    # production build to app/dist (must pass before a PR)
 npm run preview  # serve the built app
 ```
 
+Vercel CLI, from the repo root: always use `scripts/vercel` (e.g. `scripts/vercel whoami`), never plain `vercel`. It keeps this project's Vercel login in `.vercel-cli/` (gitignored), separate from other projects' accounts.
+
 ## Git workflow
 
 - **Never commit or push to `main`.** A GitHub ruleset requires a pull request for `main`; only the repo owner can bypass it, and only they decide when to.

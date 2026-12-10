@@ -1,0 +1,5 @@
+.vercel/
+.vercel-cli/
+.env
+.env.*
+.DS_Store

@@ -1,0 +1,12 @@
+#!/bin/sh
+# Run the Vercel CLI with a login that belongs to this repo only.
+# The login is stored in .vercel-cli/ (gitignored) instead of the global
+# Vercel config, so other projects on this machine keep their own account.
+#
+#   scripts/vercel login       log in once for this project
+#   scripts/vercel whoami      check which account is used here
+#   scripts/vercel link        link the repo to the Vercel project
+#   scripts/vercel <command>   any other Vercel CLI command
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+mkdir -p "$ROOT/.vercel-cli"
+exec vercel --global-config "$ROOT/.vercel-cli" "$@"
