@@ -10,8 +10,6 @@ Website for the network Samskapa Malmö: a short landing page plus **Nätverkska
 
 If a task conflicts with the PRD or TRD, stop and ask. Do not quietly pick one. If the PRD has an open question that the task depends on (PRD §9), ask rather than guess. Items marked **Proposed** in the TRD are not decided.
 
-`docs/archive/` holds the original Swedish brief and working document. They are history, not the spec.
-
 ## Commands
 
 All from `app/`:

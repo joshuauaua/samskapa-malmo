@@ -2,7 +2,7 @@
 
 Product requirements: what the site does, for whom, and why. How it is built is in [TRD.md](TRD.md).
 
-- **Source:** the Swedish brief by David Ershammar (snapshot in [archive/brief.md](archive/brief.md), live version at https://claude.ai/artifact/3niKqq71MxZrXkZpUJffxK). Where this PRD and the live brief disagree, the brief wins until this file is updated.
+- **Source:** the Swedish brief by David Ershammar (https://claude.ai/artifact/3niKqq71MxZrXkZpUJffxK). Where this PRD and the live brief disagree, the brief wins until this file is updated.
 - **Status:** prototype. Last synced with the brief: 6 December 2026.
 - **Language:** this document is in English. Everything users see on the site is in Swedish (see [Appendix: Swedish copy](#appendix-swedish-copy)).
 
@@ -185,7 +185,7 @@ Hard dependencies:
 
 ## 9. Open questions
 
-Tracked in the working document (snapshot: [archive/arbetsdokument.md](archive/arbetsdokument.md), live: https://claude.ai/artifact/YBfwX6gDDvZf16AZDnj2ze). The ones that affect the build:
+Tracked in the working document (https://claude.ai/artifact/YBfwX6gDDvZf16AZDnj2ze). The ones that affect the build:
 
 1. Who owns the site and is data controller? Affects where data is stored.
 2. Who are the admins?
