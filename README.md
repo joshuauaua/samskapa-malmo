@@ -12,9 +12,7 @@ The project is at the prototype stage. There is a React prototype in `app/` with
 | `docs/PRD.md` | Product requirements: roles, features, fields, what is public vs members-only, GDPR, Swedish copy, open questions. |
 | `docs/TRD.md` | Technical requirements: stack, code layout, proposed data model, access rules, deployment. |
 | `docs/design-guidelines.md` | Design guidelines (draft placeholder). |
-| `sketch/Main.dc.html` | Source of the clickable sketch (a Claude Design canvas, so it opens in that viewer rather than as a plain web page). |
-| `sketch/canvas.json` | Canvas settings for the sketch. |
-| `app/` | React prototype (Vite) built from the sketch. See `app/README.md` for how to run it. |
+| `app/` | React prototype (Vite) built from the clickable sketch. See `app/README.md` for how to run it. |
 
 ## Contributing
 

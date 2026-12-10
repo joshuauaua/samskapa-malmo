@@ -1,6 +1,6 @@
 # Samskapa Malmö – React prototype
 
-A React version of the clickable sketch (`../sketch/Main.dc.html`). It does the same things as the sketch, but as a normal web app that can grow into the real site.
+A React version of the clickable sketch (https://claude.ai/artifact/KshTK2Gi3hSKqaBjBAepdv). It does the same things as the sketch, but as a normal web app that can grow into the real site.
 
 Nothing is saved yet. All data is sample data in `src/data/sampleData.js`, and changes disappear when the page is reloaded. The UI text is in Swedish.
 

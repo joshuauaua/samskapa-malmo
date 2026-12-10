@@ -1,6 +1,6 @@
 # Design guidelines
 
-**Status: draft placeholder.** The visual design is not defined yet. Until it is, the clickable sketch (`sketch/Main.dc.html`, live at https://claude.ai/artifact/KshTK2Gi3hSKqaBjBAepdv) and the current styles in `app/src/styles.css` are the reference.
+**Status: draft placeholder.** The visual design is not defined yet. Until it is, the clickable sketch (https://claude.ai/artifact/KshTK2Gi3hSKqaBjBAepdv) and the current styles in `app/src/styles.css` are the reference.
 
 ## What exists today
 
