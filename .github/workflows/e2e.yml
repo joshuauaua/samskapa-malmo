@@ -1,0 +1,76 @@
+name: E2E
+
+# Two runs:
+# - "build": on every PR and push to main, build the app and test the built
+#   files locally with Playwright.
+# - "deployed": when Vercel reports a finished Preview or Production deployment
+#   (needs the Vercel GitHub integration), run the same tests against that URL.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  deployment_status:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e-${{ github.event_name }}-${{ github.event.deployment.environment || github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: app
+
+jobs:
+  build:
+    if: github.event_name != 'deployment_status'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report-build
+          path: |
+            app/playwright-report
+            app/test-results
+          retention-days: 7
+
+  deployed:
+    if: github.event_name == 'deployment_status' && github.event.deployment_status.state == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      E2E_BASE_URL: ${{ github.event.deployment_status.environment_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.deployment.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: echo "Testing ${{ github.event.deployment.environment }} at $E2E_BASE_URL"
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report-deployed
+          path: |
+            app/playwright-report
+            app/test-results
+          retention-days: 7

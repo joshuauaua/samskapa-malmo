@@ -49,3 +49,15 @@ Requires Node 20 or later.
 - Hosting (Vercel or Netlify).
 
 The brief is the main description of what to build: https://claude.ai/artifact/3niKqq71MxZrXkZpUJffxK
+
+## End-to-end tests
+
+Playwright tests in `e2e/` click through the prototype as visitor, member and admin and check the rules above: what visitors may not see, which posts are on Nätverkskartan, the sign-up flow, and approval. They run on desktop and mobile Chrome.
+
+```bash
+npx playwright install chromium   # once
+npm run test:e2e                  # builds the app and tests it with vite preview
+E2E_BASE_URL=https://<preview-url> npm run test:e2e   # test a deployed URL instead
+```
+
+CI (`.github/workflows/e2e.yml`) runs them on every pull request and push to `main`, and again against each Vercel Preview and Production deployment when Vercel reports it as ready. The tests rely on the sample data and the fixed `TODAY` in `sampleData.js`; update them when those change.
