@@ -183,7 +183,17 @@ To build:
 
 ## 9. Deployment
 
-- `main` deploys to production on Vercel. Every pull request gets a preview deployment.
+Two environments, both built by Vercel from GitHub and both with their own URL:
+
+| Environment | Built from | URL |
+| --- | --- | --- |
+| Production | Every push or merge to `main` | https://samskapa-malmo.vercel.app/ (later the custom domain) |
+| Preview | Every push to any other branch, including every pull request | A unique URL per deployment, plus a stable branch URL that always shows the latest commit on that branch. Vercel posts the link on the PR. |
+
+- Both environments must build. A PR is not ready to merge if its preview build fails.
+- Check the change on the preview URL before merging. Merging is what updates production.
+- Environment variables are set per environment in Vercel. Preview must never use production secrets or production data: when Supabase is added, previews point at a separate Supabase project (or a branch) with test data only.
+- Supabase Auth must allow login redirects to the production URL, the custom domain and Vercel preview URLs, or e-mail login breaks on previews.
 - Vercel project settings: Root Directory `./`, framework Vite. The real build settings are in `vercel.json`, so do not set the Root Directory to `app`.
 - DNS is in Cloudflare. When the domain is chosen, add it in Vercel and create the records Vercel asks for in Cloudflare (DNS only, not proxied, so Vercel can issue the certificate).
 - When client-side routes are added, add a rewrite to `index.html` in `vercel.json`, otherwise opening a deep link gives a 404.

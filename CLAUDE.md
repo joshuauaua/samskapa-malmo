@@ -26,7 +26,7 @@ npm run preview  # serve the built app
 - **Never commit or push to `main`.** A GitHub ruleset requires a pull request for `main`; only the repo owner can bypass it, and only they decide when to.
 - Start every change on a branch from an up-to-date `main`: `feat/…`, `fix/…`, `docs/…`, `chore/…`.
 - One topic per PR. Describe what changed, why, and how it was checked. Link the PRD or TRD section it implements.
-- Every PR gets a Vercel preview deployment. Check it before asking for merge.
+- Two environments, each with its own URL: **Production** (built from `main`) and **Preview** (built from every other branch and PR). The preview build must pass and be checked on its URL before asking for merge. See TRD §9.
 - When a change alters product behaviour, update the PRD in the same PR. When it alters the stack, data model or deployment, update the TRD.
 
 ## Conventions
