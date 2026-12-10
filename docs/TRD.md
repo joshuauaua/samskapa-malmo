@@ -11,23 +11,48 @@ Technical requirements: how the product in [PRD.md](PRD.md) is built. The PRD sa
 | --- | --- |
 | Front end | React 19 + Vite 8 single-page app in `app/`, ported from the clickable sketch |
 | Data | Sample data only (`app/src/data/sampleData.js`). Changes are lost on reload. |
-| Login | None. A prototype bar switches between visitor, member and admin. |
+| Login | None yet. A prototype bar switches between visitor, member and admin. |
 | Routing | A `view` state in `App.jsx`, no real URLs |
-| Hosting | Vercel, deployed from `main`. `vercel.json` at the repo root builds `app/` and serves `app/dist`. Production: https://samskapa-malmo.vercel.app/ |
+| Hosting | Vercel, deployed from GitHub `main`. `vercel.json` at the repo root builds `app/` and serves `app/dist`. Production: https://samskapa-malmo.vercel.app/ |
 | Tests, lint, CI | None yet |
 
 ## 2. Stack
 
+The product is a **web app** (single-page app in the browser). No native mobile apps.
+
 | Concern | Choice | Status |
 | --- | --- | --- |
-| UI | React 19, plain JSX (no TypeScript), plain CSS with variables in `app/src/styles.css` | Decided |
-| Build | Vite | Decided |
+| Front end | React 19 + Vite, plain JSX (no TypeScript), plain CSS with variables in `app/src/styles.css` | Decided |
+| Source control and CI/CD | GitHub. Vercel's GitHub integration deploys `main` to production and every PR to a preview. | Decided (in use) |
 | Hosting | Vercel | Decided (in use) |
-| Database and auth | Supabase (Postgres, Row Level Security, passwordless e-mail magic link) | Proposed in the brief |
-| Data location | Within the EU | Proposed; depends on who is data controller (PRD §9) |
+| Database | Supabase (Postgres, Row Level Security) | Decided |
+| Login and auth | Supabase Auth, passwordless e-mail: the user enters their e-mail and gets a unique login link (magic link). No passwords. | Decided |
+| DNS | Cloudflare. The domain is managed in Cloudflare and points at Vercel. | Decided (domain not chosen, PRD §9) |
+| Blob storage | Cloudflare R2, for files such as images and exports | Decided (what is stored is not defined yet) |
+| Server-side code | Needed for anything using secret keys (e.g. signed R2 upload URLs, admin Excel export, notification e-mails). Vercel Functions or Supabase Edge Functions. | Not chosen |
+| Transactional e-mail | Login links and notifications need a custom SMTP provider in Supabase; the built-in sender is rate-limited and only for development. | Provider not chosen |
+| Data location | Within the EU (Supabase project region and R2 location) | Proposed; depends on who is data controller (PRD §9) |
 | Routing | React Router or similar, with real URLs | Proposed |
-| Excel export | Client-side or server-side `.xlsx` generation for admins | Not chosen |
+| Excel export | `.xlsx` generation for admins | Not chosen |
 | Node | 20 or later | Decided |
+
+### Architecture
+
+```
+Browser (React + Vite SPA, served by Vercel)
+  ├── Supabase   Postgres + Auth (magic link) + RLS     ← anon key only
+  ├── Cloudflare R2  files, via short-lived signed URLs  ← never R2 keys
+  └── server-side functions (Vercel or Supabase)          ← hold secret keys
+Cloudflare DNS → Vercel (site)
+GitHub → Vercel (production from main, previews from PRs)
+```
+
+### Login flow
+
+1. The user enters their e-mail on Gå med or the login page.
+2. The app calls Supabase Auth (`signInWithOtp` with an e-mail redirect URL). Supabase e-mails a unique, single-use, time-limited login link.
+3. The link returns the user to the app with a session. New users then complete their account (fields, terms and separate consent, PRD §5.1); until that is done they are not members.
+4. The allowed redirect URLs in Supabase must include production, the custom domain and Vercel preview URLs.
 
 Keep the stack small. Add a dependency only when it removes real work, and say why in the PR.
 
@@ -56,7 +81,7 @@ Rules:
 
 ## 4. Data model
 
-**Proposed** (Postgres via Supabase). Three parts, as in the brief: people, posts, connections. Option lists are tables so the admin can change them without a deploy.
+Postgres in Supabase. The schema below is **proposed**. Three parts, as in the brief: people, posts, connections. Option lists are tables so the admin can change them without a deploy.
 
 ```
 members
@@ -150,15 +175,17 @@ To build:
 ## 8. Privacy and security requirements
 
 - No real personal data in the repository, in sample data, in test fixtures, or in issues and PRs. The repository is public.
-- Secrets (Supabase keys and similar) go in Vercel environment variables and local `.env` files, never in git. `.env*` is already ignored in `app/.gitignore`.
-- Only the Supabase anon key may reach the browser. The service-role key is server-side only.
-- Store data within the EU (proposed; region to be chosen with the data controller).
+- Secrets (Supabase service-role key, Cloudflare R2 keys, SMTP credentials) go in Vercel environment variables and local `.env` files, never in git. `.env*` is already ignored in `app/.gitignore`.
+- Only the Supabase anon key may reach the browser. The service-role key and R2 keys are server-side only.
+- Files in R2 are private by default. The browser uploads and downloads through short-lived signed URLs issued by server-side code after checking the user's role. Admin exports contain personal data and must never be public.
+- Store data within the EU (proposed; Supabase region and R2 location to be chosen with the data controller).
 - Record `terms_accepted_at` and `consent_at` separately.
 
 ## 9. Deployment
 
 - `main` deploys to production on Vercel. Every pull request gets a preview deployment.
 - Vercel project settings: Root Directory `./`, framework Vite. The real build settings are in `vercel.json`, so do not set the Root Directory to `app`.
+- DNS is in Cloudflare. When the domain is chosen, add it in Vercel and create the records Vercel asks for in Cloudflare (DNS only, not proxied, so Vercel can issue the certificate).
 - When client-side routes are added, add a rewrite to `index.html` in `vercel.json`, otherwise opening a deep link gives a 404.
 
 ## 10. Quality bar

@@ -30,4 +30,4 @@ The Swedish source documents the PRD is based on:
 
 ## Stack
 
-React + Vite, hosted on Vercel (https://samskapa-malmo.vercel.app/). Supabase is proposed for database and login. Details in `docs/TRD.md`.
+Web app: React + Vite, deployed from GitHub to Vercel (https://samskapa-malmo.vercel.app/). Supabase for database and e-mail login (a unique login link, no passwords). Cloudflare for DNS and file storage (R2). Details in `docs/TRD.md`.

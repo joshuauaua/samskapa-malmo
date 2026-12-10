@@ -43,7 +43,7 @@ Requires Node 20 or later.
 
 ## Next steps (not done)
 
-- Database and login (the brief suggests Supabase, with passwordless e-mail login). Replace `sampleData.js` and the state in `App.jsx` with real data.
+- Database and login: Supabase, with e-mail login links (see `../docs/TRD.md`). Replace `sampleData.js` and the state in `App.jsx` with real data.
 - Real form fields: the post form only keeps type and name today; the other fields show what the real form should ask for.
 - Routing with real URLs (for example React Router) instead of the `view` state.
 

@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Website for the network Samskapa Malmö: a short landing page plus **Nätverkskartan**, a directory where members list organisations, initiatives and events. Prototype stage: React + Vite in `app/`, sample data only, deployed on Vercel.
+Website for the network Samskapa Malmö: a short landing page plus **Nätverkskartan**, a directory where members list organisations, initiatives and events. Web app. Prototype stage: React + Vite in `app/`, sample data only, deployed from GitHub to Vercel. Planned: Supabase (database, e-mail login link), Cloudflare (DNS, R2 file storage).
 
 ## Read before working
 
